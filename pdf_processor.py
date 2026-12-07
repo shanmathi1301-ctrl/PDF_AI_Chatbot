@@ -6,9 +6,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+api_key = os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    import streamlit as st
+    api_key = st.secrets.get("GEMINI_API_KEY")
+
+client = genai.Client(api_key=api_key)
 
 
 def extract_text_from_pdf(pdf_file):
@@ -98,4 +102,4 @@ def generate_answer(question, relevant_chunks):
         contents=prompt
     )
 
-    return response.text
+    return response.texts
