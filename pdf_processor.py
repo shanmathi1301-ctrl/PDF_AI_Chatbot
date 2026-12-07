@@ -102,4 +102,4 @@ def generate_answer(question, relevant_chunks):
         contents=prompt
     )
 
-    return response.texts
+    return response.text
